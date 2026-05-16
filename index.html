@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>🌾 OS Agrícola Pro | Nilton Serviços Agrícolas</title>
+    <!-- html2canvas para captura de tela de alta qualidade -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2e7d32;
+            --primary-dark: #1b5e20;
+            --primary-light: #4caf50;
+            --accent: #ffa000;
+            --accent-dark: #ff8f00;
+            --danger: #e53935;
+            --danger-dark: #c62828;
+            --gray-bg: #f4f6f9;
+            --card-white: #ffffff;
+            --text-dark: #1e2a3e;
+            --text-muted: #5a6e7c;
+            --border-light: #e0e7ef;
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: var(--gray-bg);
+            color: var(--text-dark);
+            padding-bottom: 80px;
+        }
+
+        /* Header */
+        .app-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 18px 20px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .app-header h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .app-header p {
+            font-size: 0.75rem;
+            opacity: 0.85;
+            margin-top: 5px;
+        }
+
+        /* Navegação inferior moderna - ABAS PROPORCIONAIS */
+        .bottom-nav {
+            display: flex;
+            background: var(--card-white);
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            box-shadow: 0 -4px 15px rgba(0,0,0,0.08);
+            border-radius: 20px 20px 0 0;
+            z-index: 100;
+            backdrop-filter: blur(2px);
+        }
+        .nav-item {
+            flex: 1;
+            background: none;
+            border: none;
+            padding: 12px 0 10px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #8a9aaa;
+            transition: all 0.2s;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            border-top: 3px solid transparent;
+        }
+        .nav-item span:first-child {
+            font-size: 1.3rem;
+        }
+        .nav-item span:last-child {
+            font-size: 0.7rem;
+            font-weight: 500;
+        }
+        .nav-item.active {
+            color: var(--primary);
+            border-top-color: var(--primary);
+            background: rgba(46,125,50,0.05);
+        }
+
+        /* Conteúdo tabs */
+        .tab {
+            display: none;
+            padding: 20px 16px;
+            animation: fadeSlide 0.25s ease-out;
+        }
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(8px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        /* Cards */
+        .card {
+            background: var(--card-white);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-light);
+            transition: transform 0.1s;
+        }
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--primary-dark);
+            border-left: 5px solid var(--accent);
+            padding-left: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            letter-spacing: 0.3px;
+            display: block;
+            margin: 12px 0 4px;
+        }
+        input, select {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1.5px solid var(--border-light);
+            border-radius: 14px;
+            font-size: 0.95rem;
+            background: white;
+            transition: 0.2s;
+            font-family: inherit;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(46,125,50,0.2);
+        }
+        .double-group {
+            display: flex;
+            gap: 12px;
+        }
+        .double-group > div { flex: 1; }
+
+        .btn {
+            border: none;
+            padding: 12px 16px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.2s;
+            width: 100%;
+            margin-top: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 2px 6px rgba(46,125,50,0.3);
+        }
+        .btn-primary:hover { background: var(--primary-dark); transform: scale(0.98); }
+        .btn-secondary {
+            background: #cfd8dc;
+            color: #2c3e4e;
+        }
+        .btn-accent {
+            background: var(--accent);
+            color: #3e2a1f;
+        }
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 0.75rem;
+            width: auto;
+            margin-top: 0;
+        }
+
+        /* Listas estilizadas */
+        .list-item {
+            background: var(--card-white);
+            border-radius: 16px;
+            padding: 14px 16px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 5px solid var(--primary);
+            box-shadow: var(--shadow-sm);
+            transition: 0.1s;
+        }
+        .item-info strong { font-size: 1rem; display: block; }
+        .item-info small { color: var(--text-muted); font-size: 0.75rem; }
+        .item-actions {
+            display: flex;
+            gap: 8px;
+        }
+        .icon-btn {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 6px;
+            border-radius: 50%;
+            transition: 0.1s;
+            width: 36px;
+            background: #f0f2f5;
+        }
+        .icon-btn.edit { color: var(--accent-dark); }
+        .icon-btn.delete { color: var(--danger); }
+        .icon-btn:hover { transform: scale(1.05); background: #e9ecef; }
+
+        /* ESTILO DO EXTRATO PARA CAPTURA - VERSÃO MOBILE OTIMIZADA */
+        .extrato-capture-area {
+            background: white;
+            border-radius: 16px;
+            padding: 20px 16px;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            max-width: 100%;
+            overflow-x: auto;
+        }
+        .extrato-header-empresa {
+            text-align: center;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #2e7d32;
+        }
+        .extrato-header-empresa h2 {
+            color: #1b5e20;
+            font-size: 1.3rem;
+            margin-bottom: 6px;
+        }
+        .extrato-header-empresa h3 {
+            color: #2e7d32;
+            font-size: 1rem;
+            margin-bottom: 4px;
+        }
+        .extrato-header-empresa p {
+            font-size: 0.7rem;
+            color: #555;
+            margin: 3px 0;
+        }
+        .extrato-data-geracao {
+            font-size: 0.7rem;
+            text-align: right;
+            color: #666;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+        .extrato-cliente {
+            background: #ffffff;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+            border: 1px solid #e0e7ef;
+        }
+        .extrato-cliente .cliente-titulo {
+            background: #f1f8e9;
+            padding: 12px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            color: #1b5e20;
+            border-left: 4px solid #ffa000;
+        }
+        .extrato-table-mobile {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.7rem;
+        }
+        .extrato-table-mobile th {
+            background: #e8f0fe;
+            padding: 8px 6px;
+            text-align: left;
+            color: #2c3e4e;
+            font-weight: 700;
+        }
+        .extrato-table-mobile td {
+            padding: 8px 6px;
+            border-bottom: 1px solid #edf2f7;
+        }
+        .total-row-extrato {
+            background: #fef9e6;
+            padding: 10px;
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+            font-size: 0.75rem;
+            border-top: 1px solid #ffe0a3;
+        }
+        .os-item {
+            background: #f9fbe7;
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 10px;
+            border: 1px solid #e6ee9c;
+        }
+        .os-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .filter-bar {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        .filter-bar select, .filter-bar input, .filter-bar button {
+            flex: 1;
+            min-width: 120px;
+        }
+        @media (max-width: 550px) {
+            .double-group { flex-direction: column; gap: 0; }
+            .filter-bar { flex-direction: column; }
+            .extrato-table-mobile th, .extrato-table-mobile td {
+                font-size: 0.65rem;
+                padding: 6px 4px;
+            }
+        }
+        /* Loading para download */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            font-size: 1.2rem;
+            color: white;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-header">
+    <h1>🌾 OS Agrícola Pro</h1>
+    <p>Nilton Serviços Agrícolas</p>
+</div>
+
+<nav class="bottom-nav" id="bottomNav">
+    <button class="nav-item active" data-tab="osTab">📋<span>OS</span></button>
+    <button class="nav-item" data-tab="clientesTab">👥<span>Clientes</span></button>
+    <button class="nav-item" data-tab="servicosTab">🔧<span>Serviços</span></button>
+    <button class="nav-item" data-tab="calcTab">🧮<span>Simulador</span></button>
+    <button class="nav-item" data-tab="historicoTab">📊<span>Histórico</span></button>
+</nav>
+
+<!-- ABA OS (Ordem de Serviço) -->
+<div id="osTab" class="tab" style="display: block;">
+    <div class="card">
+        <div class="card-title">📝 Nova Ordem de Serviço</div>
+        <label>📅 Data</label>
+        <input type="date" id="dataOS" value="">
+
+        <label>👤 Cliente</label>
+        <select id="clienteSelect"></select>
+
+        <label>⚙️ Serviço</label>
+        <select id="servicoSelect"></select>
+
+        <div class="double-group">
+            <div><label>🕒 Início</label><input type="time" id="inicioTime"></div>
+            <div><label>🕕 Fim</label><input type="time" id="fimTime"></div>
+        </div>
+        <label>⏸️ Pausa (HH:MM)</label>
+        <input type="text" id="pausaInput" placeholder="00:30" value="00:00">
+
+        <label>💰 Abatimento / Desconto (R$)</label>
+        <input type="number" id="descontoOS" value="0" step="0.01">
+
+        <button class="btn btn-primary" id="btnSalvarOS">✅ Salvar Serviço</button>
+        <button class="btn btn-secondary" id="btnLimparOS">🧹 Limpar campos</button>
+    </div>
+
+    <div class="card">
+        <div class="card-title">📌 Últimas OS Lançadas (Editar/Excluir)</div>
+        <div id="ultimasOSPreview"></div>
+        <p style="font-size: 0.7rem; text-align: center; margin-top: 8px;">* Clique nos botões para editar ou excluir</p>
+    </div>
+</div>
+
+<!-- Clientes -->
+<div id="clientesTab" class="tab">
+    <div class="card">
+        <div class="card-title">➕ Cadastrar Cliente</div>
+        <input type="hidden" id="editClienteIndex" value="-1">
+        <input type="text" id="nomeCliente" placeholder="Nome completo / Fazenda">
+        <input type="tel" id="telCliente" placeholder="WhatsApp (opcional)">
+        <button class="btn btn-primary" id="btnSaveCliente">💾 Salvar Cliente</button>
+        <button class="btn btn-secondary" id="btnCancelClienteEdit" style="display: none;">Cancelar Edição</button>
+    </div>
+    <div id="listaClientesContainer"></div>
+</div>
+
+<!-- Serviços -->
+<div id="servicosTab" class="tab">
+    <div class="card">
+        <div class="card-title">⚙️ Cadastrar Serviço</div>
+        <input type="hidden" id="editServicoIndex" value="-1">
+        <input type="text" id="nomeServicoInput" placeholder="Ex: Roçagem, Aração, Adubação">
+        <input type="number" id="valorServicoInput" placeholder="Valor por Hora (R$)" step="0.01">
+        <button class="btn btn-primary" id="btnSaveServico">➕ Salvar Serviço</button>
+        <button class="btn btn-secondary" id="btnCancelServicoEdit" style="display: none;">Cancelar</button>
+    </div>
+    <div id="listaServicosContainer"></div>
+</div>
+
+<!-- Simulador -->
+<div id="calcTab" class="tab">
+    <div class="card">
+        <div class="card-title">🧮 Simulador de Custo</div>
+        <label>Serviço</label>
+        <select id="servicoCalcSelect"></select>
+        <label>Horas Trabalhadas (HH:MM)</label>
+        <input type="text" id="horasTrabalhadas" placeholder="Ex: 03:30 ou 2.5">
+        <button class="btn btn-accent" id="btnCalcular">Calcular Total</button>
+        <div id="resultadoSimulador" style="margin-top: 20px; text-align: center; font-size: 1.4rem; font-weight: bold; background: #f1f8e9; padding: 15px; border-radius: 20px;"></div>
+    </div>
+</div>
+
+<!-- Histórico / Extrato avançado com cabeçalho personalizado -->
+<div id="historicoTab" class="tab">
+    <div class="card">
+        <div class="card-title">🔍 Filtros Avançados</div>
+        <div class="filter-bar">
+            <select id="filtroClienteSelect">
+                <option value="">-- Todos os clientes --</option>
+            </select>
+            <input type="date" id="filtroDataInicio" placeholder="Data inicial">
+            <input type="date" id="filtroDataFim" placeholder="Data final">
+            <button class="btn btn-primary" id="btnFiltrar">🔎 Filtrar</button>
+            <button class="btn btn-secondary" id="btnLimparFiltros">🗑️ Limpar</button>
+        </div>
+        <button class="btn btn-accent" id="btnExportarJPG">📸 Baixar Extrato</button>
+    </div>
+    <!-- Área para captura com cabeçalho completo e layout mobile -->
+    <div id="captureArea" class="extrato-capture-area">
+        <div id="extratoHistoricoContainer"></div>
+    </div>
+</div>
+
+<script>
+    // ======================== STORAGE KEYS ========================
+    const STORAGE = {
+        clientes: 'agro_clientes',
+        servicos: 'agro_servicos',
+        historico: 'agro_historico'
+    };
+
+    let clientes = JSON.parse(localStorage.getItem(STORAGE.clientes)) || [];
+    let servicos = JSON.parse(localStorage.getItem(STORAGE.servicos)) || [];
+    let historico = JSON.parse(localStorage.getItem(STORAGE.historico)) || [];
+
+    // DOM helpers
+    const $ = id => document.getElementById(id);
+
+    // === FUNÇÕES AUXILIARES ===
+    function toHorasDecimal(tempoStr) {
+        if (!tempoStr) return 0;
+        if (tempoStr.includes(':')) {
+            let [h, m] = tempoStr.split(':').map(Number);
+            return h + (isNaN(m) ? 0 : m / 60);
+        } else {
+            let num = parseFloat(tempoStr);
+            return isNaN(num) ? 0 : num;
+        }
+    }
+
+    // Converte horas decimais para formato HH:MM (pt-BR)
+    function decimalToHoursMinutes(horasDecimal) {
+        if (isNaN(horasDecimal) || horasDecimal < 0) return "00:00";
+        let horasInteiras = Math.floor(horasDecimal);
+        let minutos = Math.round((horasDecimal - horasInteiras) * 60);
+        if (minutos === 60) {
+            horasInteiras++;
+            minutos = 0;
+        }
+        return `${String(horasInteiras).padStart(2, '0')}:${String(minutos).padStart(2, '0')}`;
+    }
+
+    // Formata valor para padrão brasileiro R$ 1.000,50
+    function formatMoneyBR(valor) {
+        return 'R$ ' + valor.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function formatDateTime() {
+        let agora = new Date();
+        let dia = String(agora.getDate()).padStart(2,'0');
+        let mes = String(agora.getMonth()+1).padStart(2,'0');
+        let ano = agora.getFullYear();
+        let horas = String(agora.getHours()).padStart(2,'0');
+        let minutos = String(agora.getMinutes()).padStart(2,'0');
+        return `${dia}/${mes}/${ano} às ${horas}:${minutos}`;
+    }
+
+    // Gera o HTML do cabeçalho da empresa
+    function getCabecalhoEmpresa() {
+        return `
+            <div class="extrato-header-empresa">
+                <h2>🌾 EXTRATO DE SERVIÇOS</h2>
+                <h3>Nilton Serviços Agrícolas</h3>
+                <p>Novo Horizonte, São Miguel do Gostoso - RN</p>
+                <p>📞 Tel: (84) 99467-7419 / (84) 99156-5347 (WhatsApp)</p>
+            </div>
+            <div class="extrato-data-geracao">
+                📅 Relatório Gerado em: ${formatDateTime()}
+            </div>
+        `;
+    }
+
+    // Atualiza todos os selects e listas
+    function refreshAll() {
+        refreshClientesSelect();
+        refreshServicosSelects();
+        refreshFiltroClientesSelect();
+        renderClientesList();
+        renderServicosList();
+        renderUltimasOS();
+        renderHistoricoCompleto(historico);
+    }
+
+    function refreshClientesSelect() {
+        let selectCliente = $('clienteSelect');
+        if (selectCliente) {
+            selectCliente.innerHTML = '<option value="">-- Selecione um cliente --</option>' + 
+                clientes.map((c, idx) => `<option value="${idx}">${escapeHtml(c.nome)} ${c.tel ? `(${c.tel})` : ''}</option>`).join('');
+        }
+    }
+    
+    function refreshFiltroClientesSelect() {
+        let filtroSelect = $('filtroClienteSelect');
+        if (filtroSelect) {
+            filtroSelect.innerHTML = '<option value="">-- Todos os clientes --</option>' + 
+                clientes.map((c, idx) => `<option value="${escapeHtml(c.nome)}">${escapeHtml(c.nome)}</option>`).join('');
+        }
+    }
+
+    function refreshServicosSelects() {
+        let selectServico = $('servicoSelect');
+        let selectCalc = $('servicoCalcSelect');
+        let options = '<option value="">-- Selecione --</option>' + servicos.map((s, idx) => `<option value="${idx}">${escapeHtml(s.nome)} - ${formatMoneyBR(s.valor)}/h</option>`).join('');
+        if (selectServico) selectServico.innerHTML = options;
+        if (selectCalc) selectCalc.innerHTML = options;
+    }
+
+    function escapeHtml(str) { if(!str) return ''; return str.replace(/[&<>]/g, function(m){ if(m==='&') return '&amp;'; if(m==='<') return '&lt;'; if(m==='>') return '&gt;'; return m;}); }
+
+    // Clientes render
+    function renderClientesList() {
+        let container = $('listaClientesContainer');
+        if (!container) return;
+        if (clientes.length === 0) { container.innerHTML = '<div class="card" style="text-align:center;">Nenhum cliente cadastrado 🧑‍🌾</div>'; return; }
+        container.innerHTML = clientes.map((c, i) => `
+            <div class="list-item">
+                <div class="item-info">
+                    <strong>${escapeHtml(c.nome)}</strong>
+                    ${c.tel ? `<small>📞 ${escapeHtml(c.tel)}</small>` : ''}
+                </div>
+                <div class="item-actions">
+                    <button class="icon-btn edit" onclick="editarCliente(${i})">✏️</button>
+                    <button class="icon-btn delete" onclick="excluirCliente(${i})">🗑️</button>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function renderServicosList() {
+        let container = $('listaServicosContainer');
+        if (!container) return;
+        if (servicos.length === 0) { container.innerHTML = '<div class="card" style="text-align:center;">Nenhum serviço cadastrado ⚙️</div>'; return; }
+        container.innerHTML = servicos.map((s, i) => `
+            <div class="list-item">
+                <div class="item-info"><strong>${escapeHtml(s.nome)}</strong> <span class="badge">${formatMoneyBR(s.valor)}/hora</span></div>
+                <div class="item-actions">
+                    <button class="icon-btn edit" onclick="editarServico(${i})">✏️</button>
+                    <button class="icon-btn delete" onclick="excluirServico(${i})">🗑️</button>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    // Salvar OS
+    function salvarOS() {
+        let clienteIdx = $('clienteSelect').value;
+        let servicoIdx = $('servicoSelect').value;
+        if (!clienteIdx || clienteIdx === "") return alert("Selecione um cliente");
+        if (!servicoIdx || servicoIdx === "") return alert("Selecione um serviço");
+        let data = $('dataOS').value;
+        if (!data) return alert("Informe a data");
+        let inicio = $('inicioTime').value;
+        let fim = $('fimTime').value;
+        if (!inicio || !fim) return alert("Preencha início e fim");
+        let pausaStr = $('pausaInput').value;
+        if (!pausaStr.match(/^\d{1,2}:\d{2}$/) && pausaStr !== "") pausaStr = "00:00";
+        let desconto = parseFloat($('descontoOS').value) || 0;
+
+        let cliente = clientes[clienteIdx];
+        let servico = servicos[servicoIdx];
+        let horasInicio = toHorasDecimal(inicio);
+        let horasFim = toHorasDecimal(fim);
+        let horasPausa = toHorasDecimal(pausaStr);
+        let horasEfetivas = horasFim - horasInicio - horasPausa;
+        if (horasEfetivas <= 0) return alert("Horário inválido: horas trabalhadas negativas ou zero.");
+        
+        let valorBruto = horasEfetivas * servico.valor;
+        let valorFinal = valorBruto - desconto;
+        
+        let novaOS = {
+            id: Date.now(),
+            data: data,
+            cliente: cliente.nome,
+            clienteTel: cliente.tel || '',
+            servicoNome: servico.nome,
+            valorHora: servico.valor,
+            inicio: inicio,
+            fim: fim,
+            pausa: pausaStr,
+            horasEfetivas: parseFloat(horasEfetivas.toFixed(2)),
+            desconto: desconto,
+            total: parseFloat(valorFinal.toFixed(2))
+        };
+        historico.unshift(novaOS);
+        localStorage.setItem(STORAGE.historico, JSON.stringify(historico));
+        alert("✅ OS registrada com sucesso!");
+        limparCamposOS();
+        refreshAll();
+    }
+
+    window.editarOS = (id) => {
+        let index = historico.findIndex(os => os.id === id);
+        if (index === -1) return alert("OS não encontrada");
+        let os = historico[index];
+        if(confirm(`Editar OS de ${os.cliente} - ${os.data}? A antiga será removida e você poderá salvar como nova.`)){
+            historico.splice(index,1);
+            localStorage.setItem(STORAGE.historico, JSON.stringify(historico));
+            $('dataOS').value = os.data;
+            let clienteIndex = clientes.findIndex(c => c.nome === os.cliente);
+            if(clienteIndex !== -1) $('clienteSelect').value = clienteIndex;
+            let servicoIndex = servicos.findIndex(s => s.nome === os.servicoNome);
+            if(servicoIndex !== -1) $('servicoSelect').value = servicoIndex;
+            $('inicioTime').value = os.inicio;
+            $('fimTime').value = os.fim;
+            $('pausaInput').value = os.pausa;
+            $('descontoOS').value = os.desconto;
+            alert("OS antiga removida. Edite e clique em Salvar.");
+            window.scrollTo(0,0);
+            refreshAll();
+        }
+    };
+    
+    window.excluirOS = (id) => {
+        if(confirm("Excluir esta OS permanentemente?")){
+            historico = historico.filter(os => os.id !== id);
+            localStorage.setItem(STORAGE.historico, JSON.stringify(historico));
+            refreshAll();
+            alert("OS excluída!");
+        }
+    };
+
+    function limparCamposOS() {
+        $('inicioTime').value = '';
+        $('fimTime').value = '';
+        $('pausaInput').value = '00:00';
+        $('descontoOS').value = '0';
+        $('dataOS').valueAsDate = new Date();
+        $('clienteSelect').value = '';
+        $('servicoSelect').value = '';
+    }
+
+    function renderUltimasOS() {
+        let container = $('ultimasOSPreview');
+        if (!container) return;
+        let ultimas = historico.slice(0, 10);
+        if (ultimas.length === 0) { container.innerHTML = '<div class="card" style="text-align:center;">Nenhuma OS lançada.</div>'; return; }
+        container.innerHTML = ultimas.map(os => `
+            <div class="os-item">
+                <div class="os-header">
+                    <div><strong>${escapeHtml(os.cliente)}</strong><br><small>${os.data} | ${os.servicoNome} | ${decimalToHoursMinutes(os.horasEfetivas)}</small></div>
+                    <div><strong>${formatMoneyBR(os.total)}</strong></div>
+                </div>
+                <div class="os-actions">
+                    <button class="btn btn-sm btn-accent" onclick="editarOS(${os.id})">✏️ Editar</button>
+                    <button class="btn btn-sm btn-danger" onclick="excluirOS(${os.id})">🗑️ Excluir</button>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    // Clientes CRUD
+    window.editarCliente = (i) => {
+        $('editClienteIndex').value = i;
+        $('nomeCliente').value = clientes[i].nome;
+        $('telCliente').value = clientes[i].tel || '';
+        $('btnSaveCliente').innerText = '✏️ Atualizar Cliente';
+        $('btnCancelClienteEdit').style.display = 'inline-block';
+    };
+    window.excluirCliente = (i) => {
+        if(confirm(`Excluir ${clientes[i].nome}?`)) {
+            clientes.splice(i,1);
+            localStorage.setItem(STORAGE.clientes, JSON.stringify(clientes));
+            refreshAll();
+        }
+    };
+    function salvarCliente() {
+        let idx = parseInt($('editClienteIndex').value);
+        let nome = $('nomeCliente').value.trim();
+        if (!nome) return alert("Nome obrigatório");
+        let tel = $('telCliente').value.trim();
+        if (idx === -1) clientes.push({nome, tel});
+        else clientes[idx] = {nome, tel};
+        localStorage.setItem(STORAGE.clientes, JSON.stringify(clientes));
+        resetClienteForm();
+        refreshAll();
+    }
+    function resetClienteForm() {
+        $('editClienteIndex').value = '-1';
+        $('nomeCliente').value = '';
+        $('telCliente').value = '';
+        $('btnSaveCliente').innerText = '💾 Salvar Cliente';
+        $('btnCancelClienteEdit').style.display = 'none';
+    }
+
+    // Serviços CRUD
+    window.editarServico = (i) => {
+        $('editServicoIndex').value = i;
+        $('nomeServicoInput').value = servicos[i].nome;
+        $('valorServicoInput').value = servicos[i].valor;
+        $('btnSaveServico').innerText = '✏️ Atualizar Serviço';
+        $('btnCancelServicoEdit').style.display = 'inline-block';
+    };
+    window.excluirServico = (i) => {
+        if(confirm(`Remover "${servicos[i].nome}"?`)){
+            servicos.splice(i,1);
+            localStorage.setItem(STORAGE.servicos, JSON.stringify(servicos));
+            refreshAll();
+        }
+    };
+    function salvarServico() {
+        let idx = parseInt($('editServicoIndex').value);
+        let nome = $('nomeServicoInput').value.trim();
+        let valor = parseFloat($('valorServicoInput').value);
+        if (!nome) return alert("Nome do serviço obrigatório");
+        if (isNaN(valor) || valor <= 0) return alert("Valor por hora válido");
+        if (idx === -1) servicos.push({nome, valor});
+        else servicos[idx] = {nome, valor};
+        localStorage.setItem(STORAGE.servicos, JSON.stringify(servicos));
+        resetServicoForm();
+        refreshAll();
+    }
+    function resetServicoForm() {
+        $('editServicoIndex').value = '-1';
+        $('nomeServicoInput').value = '';
+        $('valorServicoInput').value = '';
+        $('btnSaveServico').innerText = '➕ Salvar Serviço';
+        $('btnCancelServicoEdit').style.display = 'none';
+    }
+
+    // Render extrato com cabeçalho completo, formatação pt-BR em valores e horas no formato HH:MM
+    function renderHistoricoCompleto(lista) {
+        let container = $('extratoHistoricoContainer');
+        if (!container) return;
+        if (lista.length === 0) {
+            container.innerHTML = getCabecalhoEmpresa() + '<div class="card" style="text-align:center; padding:20px;">Nenhum registro no histórico 🌾</div>';
+            return;
+        }
+        
+        let clientesMap = new Map();
+        lista.forEach(os => {
+            if (!clientesMap.has(os.cliente)) clientesMap.set(os.cliente, []);
+            clientesMap.get(os.cliente).push(os);
+        });
+        
+        let corpoExtrato = '';
+        for (let [cliente, registros] of clientesMap.entries()) {
+            let totalHorasDecimal = 0;
+            let totalValor = 0;
+            let rows = '';
+            registros.forEach(r => {
+                totalHorasDecimal += r.horasEfetivas;
+                totalValor += r.total;
+                let horasFormatadas = decimalToHoursMinutes(r.horasEfetivas);
+                rows += `<tr>
+                    <td>${r.data.split('-').reverse().join('/')}</td>
+                    <td>${r.inicio}</td><td>${r.fim}</td>
+                    <td>${r.pausa}</td>
+                    <td>${horasFormatadas}</td>
+                    <td>${formatMoneyBR(r.total)}</td>
+                </tr>`;
+            });
+            let totalHorasFormatado = decimalToHoursMinutes(totalHorasDecimal);
+            corpoExtrato += `
+                <div class="extrato-cliente">
+                    <div class="cliente-titulo">🧑‍🌾 ${escapeHtml(cliente)} ${registros[0].clienteTel ? `📞 ${registros[0].clienteTel}` : ''}</div>
+                    <table class="extrato-table-mobile">
+                        <thead><tr><th>Data</th><th>Início</th><th>Fim</th><th>Pausa</th><th>Horas</th><th>Total</th></tr></thead>
+                        <tbody>${rows}</tbody>
+                    </table>
+                    <div class="total-row-extrato">
+                        <span>⏱️ Total Horas: ${totalHorasFormatado}</span>
+                        <span>💰 Total: ${formatMoneyBR(totalValor)}</span>
+                    </div>
+                </div>
+            `;
+        }
+        container.innerHTML = getCabecalhoEmpresa() + corpoExtrato;
+    }
+
+    function filtrarHistorico() {
+        let clienteNome = $('filtroClienteSelect').value;
+        let inicio = $('filtroDataInicio').value;
+        let fim = $('filtroDataFim').value;
+        let filtrado = historico.filter(os => {
+            if (clienteNome && os.cliente !== clienteNome) return false;
+            if (inicio && os.data < inicio) return false;
+            if (fim && os.data > fim) return false;
+            return true;
+        });
+        renderHistoricoCompleto(filtrado);
+    }
+    
+    function limparFiltros() {
+        $('filtroClienteSelect').value = '';
+        $('filtroDataInicio').value = '';
+        $('filtroDataFim').value = '';
+        renderHistoricoCompleto(historico);
+    }
+
+    // Função melhorada para captura de imagem com garantia de download
+    async function gerarImagemAltaQualidade() {
+        const element = $('captureArea');
+        if (!element) {
+            alert("Área de captura não encontrada!");
+            return;
+        }
+        
+        // Mostrar loading
+        const loadingDiv = document.createElement('div');
+        loadingDiv.className = 'loading-overlay';
+        loadingDiv.innerHTML = '<div style="background: #2e7d32; padding: 20px; border-radius: 20px;">📸 Gerando imagem... Aguarde</div>';
+        document.body.appendChild(loadingDiv);
+        
+        try {
+            // Pequeno delay para garantir que o DOM esteja estável
+            await new Promise(resolve => setTimeout(resolve, 100));
+            
+            const canvas = await html2canvas(element, {
+                scale: 3,
+                backgroundColor: '#ffffff',
+                logging: false,
+                useCORS: false,
+                allowTaint: false,
+                windowWidth: element.scrollWidth,
+                windowHeight: element.scrollHeight,
+                onclone: (clonedDoc, element) => {
+                    // Garantir que o elemento clonado tenha os estilos corretos
+                    console.log('Clone gerado com sucesso');
+                }
+            });
+            
+            // Criar link para download
+            const link = document.createElement('a');
+            const timestamp = new Date().toISOString().slice(0, 19).replace(/:/g, '-').replace('T', '_');
+            link.download = `extrato_nilton_servicos_${timestamp}.jpg`;
+            link.href = canvas.toDataURL('image/jpeg', 0.95);
+            link.click();
+            
+            // Feedback de sucesso
+            alert("✅ Extrato baixado com sucesso!");
+            
+        } catch (err) {
+            console.error('Erro no html2canvas:', err);
+            alert("Erro ao gerar imagem: " + err.message + "\nTente novamente ou verifique se há dados no extrato.");
+        } finally {
+            // Remover loading
+            if (loadingDiv && loadingDiv.parentNode) {
+                loadingDiv.parentNode.removeChild(loadingDiv);
+            }
+        }
+    }
+
+    function calcularSimulador() {
+        let idx = $('servicoCalcSelect').value;
+        if (!idx || idx === "") return alert("Selecione um serviço");
+        let horasStr = $('horasTrabalhadas').value;
+        let horasDec = toHorasDecimal(horasStr);
+        if (horasDec <= 0) return alert("Informe horas válidas (ex: 03:30 ou 2.5)");
+        let serv = servicos[parseInt(idx)];
+        let total = horasDec * serv.valor;
+        let horasFormatadas = decimalToHoursMinutes(horasDec);
+        $('resultadoSimulador').innerHTML = `💰 Valor Estimado: <span style="color:#2e7d32;">${formatMoneyBR(total)}</span><br><small>${serv.nome} · ${horasFormatadas} horas</small>`;
+    }
+
+    // Navegação
+    function setupNavigation() {
+        const btns = document.querySelectorAll('.nav-item');
+        const tabs = ['osTab', 'clientesTab', 'servicosTab', 'calcTab', 'historicoTab'];
+        btns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const tabId = btn.getAttribute('data-tab');
+                tabs.forEach(t => { $(t).style.display = 'none'; });
+                $(tabId).style.display = 'block';
+                btns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                if(tabId === 'historicoTab') renderHistoricoCompleto(historico);
+                if(tabId === 'osTab') renderUltimasOS();
+            });
+        });
+    }
+
+    // Inicialização
+    function init() {
+        if(!$('dataOS').value) $('dataOS').valueAsDate = new Date();
+        refreshAll();
+        setupNavigation();
+        $('btnSalvarOS').onclick = salvarOS;
+        $('btnLimparOS').onclick = limparCamposOS;
+        $('btnSaveCliente').onclick = salvarCliente;
+        $('btnCancelClienteEdit').onclick = resetClienteForm;
+        $('btnSaveServico').onclick = salvarServico;
+        $('btnCancelServicoEdit').onclick = resetServicoForm;
+        $('btnFiltrar').onclick = filtrarHistorico;
+        $('btnLimparFiltros').onclick = limparFiltros;
+        $('btnExportarJPG').onclick = gerarImagemAltaQualidade;
+        $('btnCalcular').onclick = calcularSimulador;
+        renderHistoricoCompleto(historico);
+    }
+    init();
+</script>
